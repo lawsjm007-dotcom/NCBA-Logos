@@ -1,0 +1,4649 @@
+{
+  "meta": {
+    "name": "NCBA - Fictional College Basketball 2026",
+    "version": 10,
+    "author": "NCBA",
+    "description": "120 fictional schools in 10 conferences. Initial test database; logos postponed.",
+    "nilEra": true
+  },
+  "settings": {
+    "startingYear": 2026
+  },
+  "branding": {
+    "nationalTournament": "NCBA National Tournament",
+    "roundNames": {
+      "firstFour": "First Four",
+      "roundOf64": "Round of 64",
+      "roundOf32": "Round of 32",
+      "sweet16": "Sweet Sixteen",
+      "elite8": "Elite Eight",
+      "finalFour": "Final Four",
+      "championship": "National Championship"
+    },
+    "regionNames": [
+      "East",
+      "West",
+      "South",
+      "Midwest"
+    ],
+    "hallOfFame": "Collegiate Basketball Hall of Fame",
+    "nit": "Collegiate Invitational Tournament (CIT)"
+  },
+  "awards": {
+    "mvp": "Everett Langford Award",
+    "dpoy": "Malcolm Granger Award",
+    "freshman": "Calvin Rhodes Award",
+    "mostImproved": "Most Improved Player",
+    "sixthMan": "Sixth Man of the Year",
+    "coachOfYear": "Walter H. Bennett Award",
+    "tournamentMop": "Most Outstanding Player",
+    "allAmerican": "All-American",
+    "allConference": "All-Conference",
+    "allTournament": "All-Tournament Team",
+    "positionOfYear": "Position of the Year",
+    "nationalChampion": "National Champion",
+    "confChampion": "Conference Champion",
+    "nitMop": "CIT MVP",
+    "nitChampion": "CIT Champion"
+  },
+  "hsAwards": {
+    "nationalPoy": "Langford Prep Player of the Year",
+    "allAmerican": "NCBA Prep All-American",
+    "statePoy": "State Player of the Year",
+    "eliteShowcase": "National Prospects Showcase"
+  },
+  "rules": {
+    "schedule": {
+      "gamesPerTeam": 32,
+      "defaultConferenceGames": 22
+    },
+    "inSeasonTournaments": {
+      "enabled": true,
+      "window": {
+        "type": "oocSlot",
+        "startSlot": 5,
+        "label": "Feast Week"
+      },
+      "maxEventsPerTeam": 1,
+      "defaultSite": "neutral",
+      "defaultExpectationAdjustment": true,
+      "maxAiEventsPerSeason": 10,
+      "formats": {
+        "fourTeamPlacementBracket": {
+          "formatType": "placementBracket",
+          "fieldSize": 4,
+          "gamesPerTeam": 2,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 1,
+              "bottom_seed": 4
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 2,
+              "bottom_seed": 3
+            },
+            {
+              "slot_id": "R2C",
+              "round": 2,
+              "top_from": "R1S1:winner",
+              "bottom_from": "R1S2:winner",
+              "label": "championship"
+            },
+            {
+              "slot_id": "R2T",
+              "round": 2,
+              "top_from": "R1S1:loser",
+              "bottom_from": "R1S2:loser",
+              "label": "thirdPlace"
+            }
+          ]
+        },
+        "eightTeamPlacementBracket": {
+          "formatType": "placementBracket",
+          "fieldSize": 8,
+          "gamesPerTeam": 3,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 1,
+              "bottom_seed": 8
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 4,
+              "bottom_seed": 5
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 2,
+              "bottom_seed": 7
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 3,
+              "bottom_seed": 6
+            },
+            {
+              "slot_id": "R2C1",
+              "round": 2,
+              "top_from": "R1S1:winner",
+              "bottom_from": "R1S2:winner"
+            },
+            {
+              "slot_id": "R2C2",
+              "round": 2,
+              "top_from": "R1S3:winner",
+              "bottom_from": "R1S4:winner"
+            },
+            {
+              "slot_id": "R2L1",
+              "round": 2,
+              "top_from": "R1S1:loser",
+              "bottom_from": "R1S2:loser"
+            },
+            {
+              "slot_id": "R2L2",
+              "round": 2,
+              "top_from": "R1S3:loser",
+              "bottom_from": "R1S4:loser"
+            },
+            {
+              "slot_id": "R3C",
+              "round": 3,
+              "top_from": "R2C1:winner",
+              "bottom_from": "R2C2:winner",
+              "label": "championship"
+            },
+            {
+              "slot_id": "R3T",
+              "round": 3,
+              "top_from": "R2C1:loser",
+              "bottom_from": "R2C2:loser",
+              "label": "thirdPlace"
+            },
+            {
+              "slot_id": "R3F",
+              "round": 3,
+              "top_from": "R2L1:winner",
+              "bottom_from": "R2L2:winner",
+              "label": "fifthPlace"
+            },
+            {
+              "slot_id": "R3S",
+              "round": 3,
+              "top_from": "R2L1:loser",
+              "bottom_from": "R2L2:loser",
+              "label": "seventhPlace"
+            }
+          ]
+        },
+        "sixteenTeamPlacementBracket": {
+          "formatType": "generatedPlacementBracket",
+          "fieldSize": 16,
+          "gamesPerTeam": 4,
+          "slotGeneration": "standardPlacement"
+        },
+        "fourTeamRoundRobin": {
+          "formatType": "roundRobin",
+          "fieldSize": 4,
+          "gamesPerTeam": 3
+        },
+        "sixTeamPodFestival": {
+          "formatType": "podFestival",
+          "fieldSize": 6,
+          "gamesPerTeam": 3
+        },
+        "fixedShowcase": {
+          "formatType": "fixedShowcase",
+          "gamesPerTeam": 2
+        },
+        "multiBracketFestival": {
+          "formatType": "multiBracketFestival",
+          "bracketSize": 4,
+          "gamesPerTeam": 2
+        },
+        "boundedMegaFestival": {
+          "formatType": "boundedMegaFestival",
+          "gamesPerTeam": 3,
+          "maxGamesPerTeam": 4
+        }
+      },
+      "rewardProfiles": {
+        "regional": {
+          "prestige": {
+            "entry": 0,
+            "win": 0.1,
+            "runnerUp": 0.25,
+            "champion": 0.6,
+            "cap": 0.8,
+            "expectationAdjusted": true
+          },
+          "nil": {
+            "entry": 0,
+            "win": 10000,
+            "runnerUp": 15000,
+            "champion": 40000,
+            "cap": 50000,
+            "payout": "nextYearOnly"
+          }
+        },
+        "midMajor": {
+          "prestige": {
+            "entry": 0.05,
+            "win": 0.15,
+            "runnerUp": 0.35,
+            "champion": 0.9,
+            "cap": 1.15,
+            "expectationAdjusted": true
+          },
+          "nil": {
+            "entry": 5000,
+            "win": 15000,
+            "runnerUp": 25000,
+            "champion": 65000,
+            "cap": 90000,
+            "payout": "nextYearOnly"
+          }
+        },
+        "highMajor": {
+          "prestige": {
+            "entry": 0.15,
+            "win": 0.2,
+            "runnerUp": 0.55,
+            "champion": 1.3,
+            "cap": 1.7,
+            "expectationAdjusted": true
+          },
+          "nil": {
+            "entry": 15000,
+            "win": 25000,
+            "runnerUp": 50000,
+            "champion": 125000,
+            "cap": 175000,
+            "payout": "nextYearOnly"
+          }
+        },
+        "elite": {
+          "prestige": {
+            "entry": 0.25,
+            "win": 0.25,
+            "runnerUp": 0.8,
+            "champion": 2,
+            "cap": 2.25,
+            "expectationAdjusted": true
+          },
+          "nil": {
+            "entry": 25000,
+            "win": 35000,
+            "runnerUp": 75000,
+            "champion": 200000,
+            "cap": 275000,
+            "payout": "nextYearOnly"
+          }
+        },
+        "mega": {
+          "prestige": {
+            "entry": 0.25,
+            "win": 0.25,
+            "runnerUp": 0.9,
+            "champion": 2.1,
+            "cap": 2.4,
+            "expectationAdjusted": true
+          },
+          "nil": {
+            "entry": 35000,
+            "win": 45000,
+            "runnerUp": 100000,
+            "champion": 250000,
+            "cap": 325000,
+            "payout": "nextYearOnly"
+          }
+        }
+      },
+      "events": [
+        {
+          "id": "crown_invitational",
+          "name": "Crown Invitational",
+          "fieldSize": 8,
+          "gamesPerTeam": 3,
+          "format": "eightTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "Las Vegas, NV",
+          "windowOffset": -2,
+          "rewardProfileId": "elite",
+          "inviteProfile": {
+            "tier": "elite",
+            "priority": 100,
+            "prestigeMin": 68,
+            "prestigeMax": 99,
+            "preferPowerTeams": true,
+            "conferenceLimit": 2
+          }
+        },
+        {
+          "id": "caribbean_classic",
+          "name": "Caribbean Classic",
+          "fieldSize": 8,
+          "gamesPerTeam": 3,
+          "format": "eightTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "Cancun, MX",
+          "windowOffset": 0,
+          "rewardProfileId": "elite",
+          "inviteProfile": {
+            "tier": "elite",
+            "priority": 95,
+            "prestigeMin": 68,
+            "prestigeMax": 99,
+            "preferPowerTeams": true,
+            "conferenceLimit": 2
+          }
+        },
+        {
+          "id": "great_lakes_invitational",
+          "name": "Great Lakes Invitational",
+          "fieldSize": 8,
+          "gamesPerTeam": 3,
+          "format": "eightTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "Chicago, IL",
+          "windowOffset": -1,
+          "rewardProfileId": "highMajor",
+          "inviteProfile": {
+            "tier": "highMajor",
+            "priority": 90,
+            "prestigeMin": 50,
+            "prestigeMax": 90,
+            "preferPowerTeams": true,
+            "conferenceLimit": 2
+          }
+        },
+        {
+          "id": "pacific_coast_classic",
+          "name": "Pacific Coast Classic",
+          "fieldSize": 8,
+          "gamesPerTeam": 3,
+          "format": "eightTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "San Diego, CA",
+          "windowOffset": 1,
+          "rewardProfileId": "highMajor",
+          "inviteProfile": {
+            "tier": "highMajor",
+            "priority": 85,
+            "prestigeMin": 50,
+            "prestigeMax": 90,
+            "preferPowerTeams": true,
+            "conferenceLimit": 2
+          }
+        },
+        {
+          "id": "lone_star_invitational",
+          "name": "Lone Star Invitational",
+          "fieldSize": 8,
+          "gamesPerTeam": 3,
+          "format": "eightTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "Dallas, TX",
+          "windowOffset": 0,
+          "rewardProfileId": "midMajor",
+          "inviteProfile": {
+            "tier": "midMajor",
+            "priority": 80,
+            "prestigeMin": 30,
+            "prestigeMax": 78,
+            "preferPowerTeams": false,
+            "conferenceLimit": 2
+          }
+        },
+        {
+          "id": "northern_lights_classic",
+          "name": "Northern Lights Classic",
+          "fieldSize": 8,
+          "gamesPerTeam": 3,
+          "format": "eightTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "Toronto, CAN",
+          "windowOffset": 2,
+          "rewardProfileId": "midMajor",
+          "inviteProfile": {
+            "tier": "midMajor",
+            "priority": 75,
+            "prestigeMin": 30,
+            "prestigeMax": 78,
+            "preferPowerTeams": false,
+            "conferenceLimit": 2
+          }
+        },
+        {
+          "id": "appalachian_classic",
+          "name": "Appalachian Classic",
+          "fieldSize": 4,
+          "gamesPerTeam": 2,
+          "format": "fourTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "Asheville, NC",
+          "windowOffset": -1,
+          "rewardProfileId": "midMajor",
+          "inviteProfile": {
+            "tier": "midMajor",
+            "priority": 70,
+            "prestigeMin": 30,
+            "prestigeMax": 78,
+            "preferPowerTeams": false,
+            "conferenceLimit": 1
+          }
+        },
+        {
+          "id": "desert_showdown",
+          "name": "Desert Showdown",
+          "fieldSize": 4,
+          "gamesPerTeam": 2,
+          "format": "fourTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "Phoenix, AZ",
+          "windowOffset": 1,
+          "rewardProfileId": "midMajor",
+          "inviteProfile": {
+            "tier": "midMajor",
+            "priority": 65,
+            "prestigeMin": 30,
+            "prestigeMax": 78,
+            "preferPowerTeams": false,
+            "conferenceLimit": 1
+          }
+        },
+        {
+          "id": "gulf_coast_invitational",
+          "name": "Gulf Coast Invitational",
+          "fieldSize": 4,
+          "gamesPerTeam": 2,
+          "format": "fourTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "Tampa, FL",
+          "windowOffset": 2,
+          "rewardProfileId": "regional",
+          "inviteProfile": {
+            "tier": "regional",
+            "priority": 60,
+            "prestigeMin": 20,
+            "prestigeMax": 65,
+            "preferPowerTeams": false,
+            "conferenceLimit": 1
+          }
+        },
+        {
+          "id": "heartland_classic",
+          "name": "Heartland Classic",
+          "fieldSize": 4,
+          "gamesPerTeam": 2,
+          "format": "fourTeamPlacementBracket",
+          "siteType": "neutral",
+          "location": "Omaha, NE",
+          "windowOffset": 3,
+          "rewardProfileId": "regional",
+          "inviteProfile": {
+            "tier": "regional",
+            "priority": 55,
+            "prestigeMin": 20,
+            "prestigeMax": 65,
+            "preferPowerTeams": false,
+            "conferenceLimit": 1
+          }
+        }
+      ]
+    },
+    "conferenceTournaments": {
+      "enabled": true,
+      "defaultQualifiers": "all",
+      "bracketType": "singleElimination",
+      "winnerAutoBid": true,
+      "formatsByConference": {
+        "southern": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        },
+        "western": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        },
+        "northern": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        },
+        "coastal": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        },
+        "canadian": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        },
+        "south_american": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        },
+        "frontier": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        },
+        "atlantic": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        },
+        "sunny": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        },
+        "woodland": {
+          "qualifiers": 12,
+          "num_rounds": 4,
+          "slots": [
+            {
+              "slot_id": "R1S1",
+              "round": 1,
+              "top_seed": 8,
+              "bottom_seed": 9
+            },
+            {
+              "slot_id": "R1S2",
+              "round": 1,
+              "top_seed": 5,
+              "bottom_seed": 12
+            },
+            {
+              "slot_id": "R1S3",
+              "round": 1,
+              "top_seed": 7,
+              "bottom_seed": 10
+            },
+            {
+              "slot_id": "R1S4",
+              "round": 1,
+              "top_seed": 6,
+              "bottom_seed": 11
+            },
+            {
+              "slot_id": "R2S1",
+              "round": 2,
+              "top_seed": 1,
+              "bottom_from": "R1S1"
+            },
+            {
+              "slot_id": "R2S2",
+              "round": 2,
+              "top_seed": 4,
+              "bottom_from": "R1S2"
+            },
+            {
+              "slot_id": "R2S3",
+              "round": 2,
+              "top_seed": 2,
+              "bottom_from": "R1S3"
+            },
+            {
+              "slot_id": "R2S4",
+              "round": 2,
+              "top_seed": 3,
+              "bottom_from": "R1S4"
+            },
+            {
+              "slot_id": "R3S1",
+              "round": 3,
+              "top_from": "R2S1",
+              "bottom_from": "R2S2"
+            },
+            {
+              "slot_id": "R3S2",
+              "round": 3,
+              "top_from": "R2S3",
+              "bottom_from": "R2S4"
+            },
+            {
+              "slot_id": "R4S1",
+              "round": 4,
+              "top_from": "R3S1",
+              "bottom_from": "R3S2"
+            }
+          ]
+        }
+      }
+    },
+    "nationalTournament": {
+      "enabled": true,
+      "fieldSize": 32,
+      "mainBracketSize": 32,
+      "autoBidSource": "conferenceTournamentChampion",
+      "autoBidConferences": "all",
+      "atLargeBidSource": "selectionScore",
+      "playIn": {
+        "enabled": false,
+        "autoBidTeams": 0,
+        "atLargeTeams": 0
+      },
+      "bubble": {
+        "enabled": true,
+        "lastInCount": 4,
+        "firstOutCount": 4
+      },
+      "bracket": {
+        "type": "singleElimination",
+        "regions": 4
+      },
+      "roundNamesByRemainingTeams": {
+        "2": "National Championship",
+        "4": "Final Four",
+        "8": "Elite Eight",
+        "16": "Sweet Sixteen",
+        "32": "Round of 32"
+      }
+    },
+    "nit": {
+      "enabled": true,
+      "fieldSize": 16,
+      "autoBidNetGate": 50,
+      "hostedRounds": 2,
+      "bracket": {
+        "type": "singleElimination",
+        "regions": 4
+      },
+      "roundNamesByRemainingTeams": {
+        "2": "CIT Championship",
+        "4": "Semifinals",
+        "8": "Quarterfinals",
+        "16": "First Round"
+      }
+    },
+    "nil": {
+      "revShareTiers": {
+        "S": {
+          "min": 5000000,
+          "base": 6500000,
+          "max": 7500000
+        },
+        "A": {
+          "min": 3500000,
+          "base": 4000000,
+          "max": 5000000
+        },
+        "B": {
+          "min": 1200000,
+          "base": 1500000,
+          "max": 2000000
+        },
+        "C": {
+          "min": 500000,
+          "base": 750000,
+          "max": 1000000
+        },
+        "D": {
+          "min": 250000,
+          "base": 425000,
+          "max": 600000
+        },
+        "E": {
+          "min": 100000,
+          "base": 200000,
+          "max": 300000
+        },
+        "F": {
+          "min": 0,
+          "base": 0,
+          "max": 0
+        }
+      },
+      "donorTiers": {
+        "S": {
+          "min": 5000000,
+          "base": 8000000,
+          "max": 11000000
+        },
+        "A": {
+          "min": 2500000,
+          "base": 4000000,
+          "max": 5500000
+        },
+        "B": {
+          "min": 1000000,
+          "base": 2000000,
+          "max": 3000000
+        },
+        "C": {
+          "min": 500000,
+          "base": 1000000,
+          "max": 2000000
+        },
+        "D": {
+          "min": 50000,
+          "base": 150000,
+          "max": 300000
+        },
+        "E": {
+          "min": 10000,
+          "base": 50000,
+          "max": 100000
+        },
+        "F": {
+          "min": 0,
+          "base": 0,
+          "max": 0
+        }
+      },
+      "teamPerformanceBonuses": {
+        "S": {
+          "championship": 6000000,
+          "finalFour": 4000000,
+          "eliteEight": 2500000,
+          "sweet16": 1500000,
+          "roundOf32": 750000,
+          "roundOf64": 300000,
+          "missed": -400000,
+          "missedConsecutive": -1000000
+        },
+        "A": {
+          "championship": 2800000,
+          "finalFour": 1900000,
+          "eliteEight": 1200000,
+          "sweet16": 750000,
+          "roundOf32": 400000,
+          "roundOf64": 180000,
+          "missed": -200000,
+          "missedConsecutive": -500000
+        },
+        "B": {
+          "championship": 1400000,
+          "finalFour": 900000,
+          "eliteEight": 600000,
+          "sweet16": 400000,
+          "roundOf32": 225000,
+          "roundOf64": 100000,
+          "missed": -100000,
+          "missedConsecutive": -250000
+        },
+        "C": {
+          "championship": 800000,
+          "finalFour": 550000,
+          "eliteEight": 375000,
+          "sweet16": 250000,
+          "roundOf32": 125000,
+          "roundOf64": 60000,
+          "missed": 0,
+          "missedConsecutive": -50000
+        },
+        "D": {
+          "championship": 300000,
+          "finalFour": 220000,
+          "eliteEight": 150000,
+          "sweet16": 100000,
+          "roundOf32": 60000,
+          "roundOf64": 30000,
+          "missed": 0,
+          "missedConsecutive": 0
+        },
+        "E": {
+          "championship": 100000,
+          "finalFour": 80000,
+          "eliteEight": 60000,
+          "sweet16": 40000,
+          "roundOf32": 25000,
+          "roundOf64": 15000,
+          "missed": 0,
+          "missedConsecutive": 0
+        },
+        "F": {
+          "championship": 0,
+          "finalFour": 0,
+          "eliteEight": 0,
+          "sweet16": 0,
+          "roundOf32": 0,
+          "roundOf64": 0,
+          "missed": 0,
+          "missedConsecutive": 0
+        }
+      },
+      "revSharePerformanceBonuses": {
+        "S": {
+          "championship": 1100000,
+          "finalFour": 700000,
+          "sweet16": 350000,
+          "roundOf32": 150000,
+          "madeTournament": 0,
+          "noTeamInTournament": -400000
+        },
+        "A": {
+          "championship": 900000,
+          "finalFour": 550000,
+          "sweet16": 275000,
+          "roundOf32": 100000,
+          "madeTournament": 0,
+          "noTeamInTournament": -300000
+        },
+        "B": {
+          "championship": 500000,
+          "finalFour": 300000,
+          "sweet16": 150000,
+          "roundOf32": 60000,
+          "madeTournament": 0,
+          "noTeamInTournament": -200000
+        },
+        "C": {
+          "championship": 200000,
+          "finalFour": 130000,
+          "sweet16": 70000,
+          "roundOf32": 30000,
+          "madeTournament": 0,
+          "noTeamInTournament": 0
+        },
+        "D": {
+          "championship": 80000,
+          "finalFour": 55000,
+          "sweet16": 30000,
+          "roundOf32": 15000,
+          "madeTournament": 0,
+          "noTeamInTournament": 0
+        },
+        "E": {
+          "championship": 30000,
+          "finalFour": 20000,
+          "sweet16": 10000,
+          "roundOf32": 5000,
+          "madeTournament": 0,
+          "noTeamInTournament": 0
+        },
+        "F": {
+          "championship": 0,
+          "finalFour": 0,
+          "sweet16": 0,
+          "roundOf32": 0,
+          "madeTournament": 0,
+          "noTeamInTournament": 0
+        }
+      }
+    },
+    "conferenceRealignment": {
+      "supported": true,
+      "defaultEnabled": true,
+      "teamMoveCooldownYears": 6,
+      "conferenceMoveCooldownYears": 6,
+      "userRejectedInviteCooldownYears": 3,
+      "aiFailedPairingCooldownYears": 2,
+      "maxAiInitiatedMovesPerOffseason": 2,
+      "maxMovedTeamsPerOffseason": 4,
+      "normalMaxTierJump": 1,
+      "exceptionalMaxTierJump": 2,
+      "minimumConferenceTeams": 6
+    }
+  },
+  "conferences": [
+    {
+      "id": "southern",
+      "name": "Southern",
+      "isPower": true,
+      "logoUrl": null,
+      "prestigeFloor": 45,
+      "prestigeCeiling": 95,
+      "revShareTier": "A",
+      "realignment": {
+        "tier": "power",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 4,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "AL",
+          "AR",
+          "FL",
+          "GA",
+          "KY",
+          "LA",
+          "MS",
+          "NC",
+          "OK",
+          "SC",
+          "TN",
+          "VA"
+        ],
+        "secondaryStates": [
+          "IN",
+          "MD",
+          "MO",
+          "TX"
+        ],
+        "geographicFlex": 72,
+        "basketballAmbition": 84,
+        "stabilityPreference": 78,
+        "feederConferenceIds": [
+          "sunny",
+          "south_american"
+        ],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "AL",
+          "AR",
+          "FL",
+          "GA",
+          "KY",
+          "LA",
+          "MS",
+          "NC",
+          "OK",
+          "SC",
+          "TN",
+          "VA"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    },
+    {
+      "id": "western",
+      "name": "Western",
+      "isPower": true,
+      "logoUrl": null,
+      "prestigeFloor": 45,
+      "prestigeCeiling": 95,
+      "revShareTier": "A",
+      "realignment": {
+        "tier": "power",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 4,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "MT",
+          "NM",
+          "NV",
+          "OR",
+          "TX",
+          "UT",
+          "WA",
+          "WY"
+        ],
+        "secondaryStates": [
+          "LA",
+          "OK"
+        ],
+        "geographicFlex": 72,
+        "basketballAmbition": 84,
+        "stabilityPreference": 78,
+        "feederConferenceIds": [
+          "frontier",
+          "south_american"
+        ],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "MT",
+          "NM",
+          "NV",
+          "OR",
+          "TX",
+          "UT",
+          "WA",
+          "WY"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    },
+    {
+      "id": "northern",
+      "name": "Northern",
+      "isPower": true,
+      "logoUrl": null,
+      "prestigeFloor": 45,
+      "prestigeCeiling": 95,
+      "revShareTier": "A",
+      "realignment": {
+        "tier": "power",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 4,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "IA",
+          "IL",
+          "IN",
+          "KS",
+          "MI",
+          "MN",
+          "MO",
+          "ND",
+          "NE",
+          "OH",
+          "SD",
+          "WI"
+        ],
+        "secondaryStates": [
+          "KY",
+          "OK"
+        ],
+        "geographicFlex": 72,
+        "basketballAmbition": 84,
+        "stabilityPreference": 78,
+        "feederConferenceIds": [
+          "woodland",
+          "canadian"
+        ],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "IA",
+          "IL",
+          "IN",
+          "KS",
+          "MI",
+          "MN",
+          "MO",
+          "ND",
+          "NE",
+          "OH",
+          "SD",
+          "WI"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    },
+    {
+      "id": "coastal",
+      "name": "Coastal",
+      "isPower": true,
+      "logoUrl": null,
+      "prestigeFloor": 45,
+      "prestigeCeiling": 95,
+      "revShareTier": "A",
+      "realignment": {
+        "tier": "power",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 4,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "CT",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NH",
+          "NJ",
+          "NY",
+          "PA",
+          "RI",
+          "VT",
+          "WV"
+        ],
+        "secondaryStates": [
+          "VA"
+        ],
+        "geographicFlex": 72,
+        "basketballAmbition": 84,
+        "stabilityPreference": 78,
+        "feederConferenceIds": [
+          "atlantic",
+          "canadian"
+        ],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "CT",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NH",
+          "NJ",
+          "NY",
+          "PA",
+          "RI",
+          "VT",
+          "WV"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    },
+    {
+      "id": "canadian",
+      "name": "Canadian",
+      "isPower": false,
+      "logoUrl": null,
+      "prestigeFloor": 30,
+      "prestigeCeiling": 87,
+      "revShareTier": "B",
+      "realignment": {
+        "tier": "highMajor",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 2,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "ME",
+          "MN",
+          "MT",
+          "NY",
+          "WA"
+        ],
+        "secondaryStates": [
+          "ID",
+          "MI",
+          "ND",
+          "NH",
+          "OR",
+          "PA",
+          "SD",
+          "VT"
+        ],
+        "geographicFlex": 60,
+        "basketballAmbition": 72,
+        "stabilityPreference": 72,
+        "feederConferenceIds": [
+          "woodland",
+          "atlantic"
+        ],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "ME",
+          "MN",
+          "MT",
+          "NY",
+          "WA"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    },
+    {
+      "id": "south_american",
+      "name": "South American",
+      "isPower": false,
+      "logoUrl": null,
+      "prestigeFloor": 30,
+      "prestigeCeiling": 85,
+      "revShareTier": "B",
+      "realignment": {
+        "tier": "highMajor",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 2,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "AZ",
+          "FL",
+          "PR",
+          "TX"
+        ],
+        "secondaryStates": [
+          "GA",
+          "LA",
+          "NM",
+          "SC"
+        ],
+        "geographicFlex": 60,
+        "basketballAmbition": 72,
+        "stabilityPreference": 72,
+        "feederConferenceIds": [
+          "sunny",
+          "frontier"
+        ],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "AZ",
+          "FL",
+          "PR",
+          "TX"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    },
+    {
+      "id": "frontier",
+      "name": "Frontier",
+      "isPower": false,
+      "logoUrl": null,
+      "prestigeFloor": 25,
+      "prestigeCeiling": 75,
+      "revShareTier": "C",
+      "realignment": {
+        "tier": "midMajor",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 1,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "MT",
+          "NM",
+          "NV",
+          "OR",
+          "TX",
+          "UT",
+          "WA",
+          "WY"
+        ],
+        "secondaryStates": [
+          "LA",
+          "OK"
+        ],
+        "geographicFlex": 35,
+        "basketballAmbition": 62,
+        "stabilityPreference": 80,
+        "feederConferenceIds": [],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "AZ",
+          "CA",
+          "CO",
+          "ID",
+          "MT",
+          "NM",
+          "NV",
+          "OR",
+          "TX",
+          "UT",
+          "WA",
+          "WY"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    },
+    {
+      "id": "atlantic",
+      "name": "Atlantic",
+      "isPower": false,
+      "logoUrl": null,
+      "prestigeFloor": 25,
+      "prestigeCeiling": 75,
+      "revShareTier": "C",
+      "realignment": {
+        "tier": "midMajor",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 1,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "CT",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NH",
+          "NJ",
+          "NY",
+          "PA",
+          "RI",
+          "VT",
+          "WV"
+        ],
+        "secondaryStates": [
+          "VA"
+        ],
+        "geographicFlex": 35,
+        "basketballAmbition": 62,
+        "stabilityPreference": 80,
+        "feederConferenceIds": [],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "CT",
+          "DE",
+          "MA",
+          "MD",
+          "ME",
+          "NH",
+          "NJ",
+          "NY",
+          "PA",
+          "RI",
+          "VT",
+          "WV"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    },
+    {
+      "id": "sunny",
+      "name": "Sunny",
+      "isPower": false,
+      "logoUrl": null,
+      "prestigeFloor": 20,
+      "prestigeCeiling": 73,
+      "revShareTier": "C",
+      "realignment": {
+        "tier": "midMajor",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 1,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "AL",
+          "AR",
+          "FL",
+          "GA",
+          "KY",
+          "LA",
+          "MS",
+          "NC",
+          "OK",
+          "SC",
+          "TN",
+          "VA"
+        ],
+        "secondaryStates": [
+          "IN",
+          "MD",
+          "MO",
+          "TX"
+        ],
+        "geographicFlex": 35,
+        "basketballAmbition": 62,
+        "stabilityPreference": 80,
+        "feederConferenceIds": [],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "AL",
+          "AR",
+          "FL",
+          "GA",
+          "KY",
+          "LA",
+          "MS",
+          "NC",
+          "OK",
+          "SC",
+          "TN",
+          "VA"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    },
+    {
+      "id": "woodland",
+      "name": "Woodland",
+      "isPower": false,
+      "logoUrl": null,
+      "prestigeFloor": 20,
+      "prestigeCeiling": 70,
+      "revShareTier": "C",
+      "realignment": {
+        "tier": "midMajor",
+        "minTeams": 10,
+        "targetTeams": 12,
+        "maxTeams": 14,
+        "locked": false,
+        "protectTopTeams": 1,
+        "movementCooldownYears": 6,
+        "footprintStates": [
+          "IA",
+          "IL",
+          "IN",
+          "KS",
+          "MI",
+          "MN",
+          "MO",
+          "ND",
+          "NE",
+          "OH",
+          "SD",
+          "WI"
+        ],
+        "secondaryStates": [
+          "KY",
+          "OK"
+        ],
+        "geographicFlex": 35,
+        "basketballAmbition": 62,
+        "stabilityPreference": 80,
+        "feederConferenceIds": [],
+        "allowLateralFeeders": false,
+        "coreMemberTeamIds": [],
+        "lockedMemberTeamIds": [],
+        "protectedMemberTeamIds": [],
+        "excludedIncomingTeamIds": [],
+        "coreStates": [
+          "IA",
+          "IL",
+          "IN",
+          "KS",
+          "MI",
+          "MN",
+          "MO",
+          "ND",
+          "NE",
+          "OH",
+          "SD",
+          "WI"
+        ],
+        "minimumCoreMembers": 0,
+        "minimumFootprintShare": 0.5
+      },
+      "hardCapMin": 0,
+      "hardCapMax": 100
+    }
+  ],
+  "teams": [
+    {
+      "id": "ncba_001",
+      "name": "Vossler",
+      "mascot": "Lynx",
+      "abbreviation": "VOS",
+      "conferenceId": "northern",
+      "primaryColor": "#405F14",
+      "secondaryColor": "#DDB65A",
+      "offenseRating": 85,
+      "defenseRating": 85,
+      "prestige": 96,
+      "state": "WI",
+      "pipelineStates": [
+        "WI",
+        "MN",
+        "IL"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_001.png",
+      "nilTier": "A",
+      "nilBase": 4400000
+    },
+    {
+      "id": "ncba_002",
+      "name": "Chicago Metropolitan",
+      "mascot": "Grizzlies",
+      "abbreviation": "CM",
+      "conferenceId": "northern",
+      "primaryColor": "#F1D500",
+      "secondaryColor": "#07366B",
+      "offenseRating": 79,
+      "defenseRating": 79,
+      "prestige": 86,
+      "state": "IL",
+      "pipelineStates": [
+        "IL",
+        "IN",
+        "WI"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_002.png",
+      "nilTier": "B",
+      "nilBase": 1500000
+    },
+    {
+      "id": "ncba_003",
+      "name": "Whitmore",
+      "mascot": "Natives",
+      "abbreviation": "WHI",
+      "conferenceId": "northern",
+      "primaryColor": "#62621D",
+      "secondaryColor": "#ED3024",
+      "offenseRating": 79,
+      "defenseRating": 77,
+      "prestige": 72,
+      "state": "IN",
+      "pipelineStates": [
+        "IN",
+        "OH",
+        "IL"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_003.png",
+      "nilTier": "B",
+      "nilBase": 3000000
+    },
+    {
+      "id": "ncba_004",
+      "name": "Des Moines",
+      "mascot": "Hogs",
+      "abbreviation": "DM",
+      "conferenceId": "northern",
+      "primaryColor": "#A52A18",
+      "secondaryColor": "#4A1008",
+      "offenseRating": 68,
+      "defenseRating": 67,
+      "prestige": 56,
+      "state": "IA",
+      "pipelineStates": [
+        "IA",
+        "IL",
+        "MN"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_004.png",
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_005",
+      "name": "Wichita A&M",
+      "mascot": "Jayhawks",
+      "abbreviation": "WAM",
+      "conferenceId": "northern",
+      "primaryColor": "#203C91",
+      "secondaryColor": "#A3CD45",
+      "offenseRating": 83,
+      "defenseRating": 85,
+      "prestige": 88,
+      "state": "KS",
+      "pipelineStates": [
+        "KS",
+        "MO",
+        "OK"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_005.png",
+      "nilTier": "B",
+      "nilBase": 2000000
+    },
+    {
+      "id": "ncba_006",
+      "name": "Central Michigan Tech",
+      "mascot": "Wolverines",
+      "abbreviation": "CMT",
+      "conferenceId": "northern",
+      "primaryColor": "#BB1730",
+      "secondaryColor": "#A3A3A3",
+      "offenseRating": 74,
+      "defenseRating": 76,
+      "prestige": 79,
+      "state": "MI",
+      "pipelineStates": [
+        "MI",
+        "OH",
+        "IN"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_006.png",
+      "nilTier": "B",
+      "nilBase": 3000000
+    },
+    {
+      "id": "ncba_007",
+      "name": "St. Alderic",
+      "mascot": "Lakers",
+      "abbreviation": "STA",
+      "conferenceId": "northern",
+      "primaryColor": "#2455B8",
+      "secondaryColor": "#FF4B60",
+      "offenseRating": 80,
+      "defenseRating": 79,
+      "prestige": 82,
+      "state": "MN",
+      "pipelineStates": [
+        "MN",
+        "WI",
+        "IA"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_007.png",
+      "nilTier": "B",
+      "nilBase": 2400000
+    },
+    {
+      "id": "ncba_008",
+      "name": "St. Louis",
+      "mascot": "Twisters",
+      "abbreviation": "SL",
+      "conferenceId": "northern",
+      "primaryColor": "#D3D3D3",
+      "secondaryColor": "#B4E52D",
+      "offenseRating": 82,
+      "defenseRating": 85,
+      "prestige": 91,
+      "state": "MO",
+      "pipelineStates": [
+        "MO",
+        "IL",
+        "KS"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_008.png",
+      "nilTier": "S",
+      "nilBase": 6500000
+    },
+    {
+      "id": "ncba_009",
+      "name": "Haverden",
+      "mascot": "Glaciers",
+      "abbreviation": "HAV",
+      "conferenceId": "northern",
+      "primaryColor": "#12469E",
+      "secondaryColor": "#63D9EE",
+      "offenseRating": 69,
+      "defenseRating": 72,
+      "prestige": 66,
+      "state": "NE",
+      "pipelineStates": [
+        "NE",
+        "IA",
+        "KS"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_009.png",
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_010",
+      "name": "Columbus",
+      "mascot": "Flyers",
+      "abbreviation": "COL",
+      "conferenceId": "northern",
+      "primaryColor": "#182E72",
+      "secondaryColor": "#D3293D",
+      "offenseRating": 75,
+      "defenseRating": 76,
+      "prestige": 75,
+      "state": "OH",
+      "pipelineStates": [
+        "OH",
+        "IN",
+        "KY"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_010.png",
+      "nilTier": "B",
+      "nilBase": 1300000
+    },
+    {
+      "id": "ncba_011",
+      "name": "Rapid City",
+      "mascot": "Badlands",
+      "abbreviation": "RC",
+      "conferenceId": "northern",
+      "primaryColor": "#103D9D",
+      "secondaryColor": "#FBC32C",
+      "offenseRating": 67,
+      "defenseRating": 69,
+      "prestige": 48,
+      "state": "SD",
+      "pipelineStates": [
+        "SD",
+        "ND",
+        "NE"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_011.png",
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_012",
+      "name": "Red River State",
+      "mascot": "Wasps",
+      "abbreviation": "RRS",
+      "conferenceId": "northern",
+      "primaryColor": "#850C49",
+      "secondaryColor": "#ECA52C",
+      "offenseRating": 69,
+      "defenseRating": 68,
+      "prestige": 63,
+      "state": "ND",
+      "pipelineStates": [
+        "ND",
+        "MN",
+        "SD"
+      ],
+      "logoUrl": "https://raw.githubusercontent.com/lawsjm007-dotcom/NCBA-Logos/main/ncba_012.png",
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_013",
+      "name": "Tucson Poly",
+      "mascot": "Coyotes",
+      "abbreviation": "TP",
+      "conferenceId": "western",
+      "primaryColor": "#005BA6",
+      "secondaryColor": "#FFE500",
+      "offenseRating": 77,
+      "defenseRating": 77,
+      "prestige": 83,
+      "state": "AZ",
+      "pipelineStates": [
+        "AZ",
+        "NM",
+        "CA"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 4900000
+    },
+    {
+      "id": "ncba_014",
+      "name": "Valdero",
+      "mascot": "Golds",
+      "abbreviation": "VAL",
+      "conferenceId": "western",
+      "primaryColor": "#071B36",
+      "secondaryColor": "#DDAA21",
+      "offenseRating": 85,
+      "defenseRating": 84,
+      "prestige": 97,
+      "state": "CA",
+      "pipelineStates": [
+        "CA",
+        "NV",
+        "OR"
+      ],
+      "logoUrl": null,
+      "nilTier": "S",
+      "nilBase": 7500000
+    },
+    {
+      "id": "ncba_015",
+      "name": "Denver",
+      "mascot": "Summits",
+      "abbreviation": "DEN",
+      "conferenceId": "western",
+      "primaryColor": "#00566B",
+      "secondaryColor": "#38C72B",
+      "offenseRating": 78,
+      "defenseRating": 80,
+      "prestige": 89,
+      "state": "CO",
+      "pipelineStates": [
+        "CO",
+        "WY",
+        "NM"
+      ],
+      "logoUrl": null,
+      "nilTier": "S",
+      "nilBase": 9000000
+    },
+    {
+      "id": "ncba_016",
+      "name": "Boise A&M",
+      "mascot": "Devils",
+      "abbreviation": "BOAM",
+      "conferenceId": "western",
+      "primaryColor": "#006B53",
+      "secondaryColor": "#FFDF40",
+      "offenseRating": 82,
+      "defenseRating": 79,
+      "prestige": 73,
+      "state": "ID",
+      "pipelineStates": [
+        "ID",
+        "WA",
+        "OR"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1500000
+    },
+    {
+      "id": "ncba_017",
+      "name": "Bridger",
+      "mascot": "Rexes",
+      "abbreviation": "BRI",
+      "conferenceId": "western",
+      "primaryColor": "#702F9C",
+      "secondaryColor": "#F3BF43",
+      "offenseRating": 85,
+      "defenseRating": 84,
+      "prestige": 92,
+      "state": "MT",
+      "pipelineStates": [
+        "MT",
+        "ID",
+        "WY"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 4900000
+    },
+    {
+      "id": "ncba_018",
+      "name": "Carson City",
+      "mascot": "Silvers",
+      "abbreviation": "CC",
+      "conferenceId": "western",
+      "primaryColor": "#B5B5B5",
+      "secondaryColor": "#0055FF",
+      "offenseRating": 62,
+      "defenseRating": 65,
+      "prestige": 45,
+      "state": "NV",
+      "pipelineStates": [
+        "NV",
+        "CA",
+        "UT"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_019",
+      "name": "Westhaven",
+      "mascot": "Sooners",
+      "abbreviation": "WES",
+      "conferenceId": "western",
+      "primaryColor": "#082B86",
+      "secondaryColor": "#FFD230",
+      "offenseRating": 75,
+      "defenseRating": 73,
+      "prestige": 61,
+      "state": "OR",
+      "pipelineStates": [
+        "OR",
+        "WA",
+        "CA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_020",
+      "name": "San Antonio",
+      "mascot": "Lone Stars",
+      "abbreviation": "SAT",
+      "conferenceId": "western",
+      "primaryColor": "#69430C",
+      "secondaryColor": "#E5C94C",
+      "offenseRating": 81,
+      "defenseRating": 83,
+      "prestige": 84,
+      "state": "TX",
+      "pipelineStates": [
+        "TX",
+        "OK",
+        "LA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2400000
+    },
+    {
+      "id": "ncba_021",
+      "name": "SLTU",
+      "mascot": "Trekkers",
+      "abbreviation": "SLTU",
+      "conferenceId": "western",
+      "primaryColor": "#F5E68A",
+      "secondaryColor": "#80F0C2",
+      "offenseRating": 79,
+      "defenseRating": 79,
+      "prestige": 78,
+      "state": "UT",
+      "pipelineStates": [
+        "UT",
+        "ID",
+        "CO"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2000000
+    },
+    {
+      "id": "ncba_022",
+      "name": "Tacoma State",
+      "mascot": "Rams",
+      "abbreviation": "TCS",
+      "conferenceId": "western",
+      "primaryColor": "#7736B7",
+      "secondaryColor": "#8B803B",
+      "offenseRating": 79,
+      "defenseRating": 77,
+      "prestige": 69,
+      "state": "WA",
+      "pipelineStates": [
+        "WA",
+        "OR",
+        "ID"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2900000
+    },
+    {
+      "id": "ncba_023",
+      "name": "Wyoming",
+      "mascot": "Cowboys",
+      "abbreviation": "WYO",
+      "conferenceId": "western",
+      "primaryColor": "#243BA4",
+      "secondaryColor": "#B94B22",
+      "offenseRating": 71,
+      "defenseRating": 71,
+      "prestige": 55,
+      "state": "WY",
+      "pipelineStates": [
+        "WY",
+        "CO",
+        "MT"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_024",
+      "name": "Salcedo",
+      "mascot": "Bullsnakes",
+      "abbreviation": "SAL",
+      "conferenceId": "western",
+      "primaryColor": "#21156B",
+      "secondaryColor": "#A8E65A",
+      "offenseRating": 78,
+      "defenseRating": 77,
+      "prestige": 76,
+      "state": "NM",
+      "pipelineStates": [
+        "NM",
+        "AZ",
+        "TX"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2400000
+    },
+    {
+      "id": "ncba_025",
+      "name": "Merriweather",
+      "mascot": "Fighters",
+      "abbreviation": "MER",
+      "conferenceId": "coastal",
+      "primaryColor": "#102B52",
+      "secondaryColor": "#FF1630",
+      "offenseRating": 81,
+      "defenseRating": 81,
+      "prestige": 95,
+      "state": "CT",
+      "pipelineStates": [
+        "CT",
+        "NY",
+        "MA"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 3500000
+    },
+    {
+      "id": "ncba_026",
+      "name": "Aldercott",
+      "mascot": "Diamonds",
+      "abbreviation": "ALD",
+      "conferenceId": "coastal",
+      "primaryColor": "#F4BD48",
+      "secondaryColor": "#1599A6",
+      "offenseRating": 75,
+      "defenseRating": 77,
+      "prestige": 74,
+      "state": "DE",
+      "pipelineStates": [
+        "DE",
+        "MD",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1300000
+    },
+    {
+      "id": "ncba_027",
+      "name": "Portland",
+      "mascot": "Lobsters",
+      "abbreviation": "POR",
+      "conferenceId": "coastal",
+      "primaryColor": "#682CC4",
+      "secondaryColor": "#FFDA32",
+      "offenseRating": 72,
+      "defenseRating": 74,
+      "prestige": 67,
+      "state": "ME",
+      "pipelineStates": [
+        "ME",
+        "NH",
+        "MA"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1500000
+    },
+    {
+      "id": "ncba_028",
+      "name": "Annapolis Tech",
+      "mascot": "Retrievers",
+      "abbreviation": "AT",
+      "conferenceId": "coastal",
+      "primaryColor": "#ED101B",
+      "secondaryColor": "#292D30",
+      "offenseRating": 83,
+      "defenseRating": 84,
+      "prestige": 81,
+      "state": "MD",
+      "pipelineStates": [
+        "MD",
+        "VA",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2500000
+    },
+    {
+      "id": "ncba_029",
+      "name": "Wetherell",
+      "mascot": "Witches",
+      "abbreviation": "WET",
+      "conferenceId": "coastal",
+      "primaryColor": "#12391D",
+      "secondaryColor": "#C41629",
+      "offenseRating": 83,
+      "defenseRating": 81,
+      "prestige": 90,
+      "state": "MA",
+      "pipelineStates": [
+        "MA",
+        "CT",
+        "NH"
+      ],
+      "logoUrl": null,
+      "nilTier": "S",
+      "nilBase": 7500000
+    },
+    {
+      "id": "ncba_030",
+      "name": "Concord",
+      "mascot": "Stags",
+      "abbreviation": "CON",
+      "conferenceId": "coastal",
+      "primaryColor": "#142D4D",
+      "secondaryColor": "#D3ED72",
+      "offenseRating": 69,
+      "defenseRating": 70,
+      "prestige": 58,
+      "state": "NH",
+      "pipelineStates": [
+        "NH",
+        "MA",
+        "ME"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_031",
+      "name": "NCT",
+      "mascot": "Goldfish",
+      "abbreviation": "NCT",
+      "conferenceId": "coastal",
+      "primaryColor": "#E9C84D",
+      "secondaryColor": "#A2D563",
+      "offenseRating": 64,
+      "defenseRating": 65,
+      "prestige": 49,
+      "state": "NJ",
+      "pipelineStates": [
+        "NJ",
+        "NY",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_032",
+      "name": "Buffalo A&M",
+      "mascot": "Reapers",
+      "abbreviation": "BUAM",
+      "conferenceId": "coastal",
+      "primaryColor": "#141414",
+      "secondaryColor": "#E91B2D",
+      "offenseRating": 85,
+      "defenseRating": 84,
+      "prestige": 85,
+      "state": "NY",
+      "pipelineStates": [
+        "NY",
+        "NJ",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 5000000
+    },
+    {
+      "id": "ncba_033",
+      "name": "Strathern",
+      "mascot": "Quakers",
+      "abbreviation": "STR",
+      "conferenceId": "coastal",
+      "primaryColor": "#1452AC",
+      "secondaryColor": "#F5B91B",
+      "offenseRating": 79,
+      "defenseRating": 82,
+      "prestige": 88,
+      "state": "PA",
+      "pipelineStates": [
+        "PA",
+        "NJ",
+        "NY"
+      ],
+      "logoUrl": null,
+      "nilTier": "S",
+      "nilBase": 6000000
+    },
+    {
+      "id": "ncba_034",
+      "name": "Kingstown",
+      "mascot": "Hens",
+      "abbreviation": "KIN",
+      "conferenceId": "coastal",
+      "primaryColor": "#66643B",
+      "secondaryColor": "#18394D",
+      "offenseRating": 74,
+      "defenseRating": 71,
+      "prestige": 53,
+      "state": "RI",
+      "pipelineStates": [
+        "RI",
+        "MA",
+        "CT"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_035",
+      "name": "Burlington State",
+      "mascot": "Jacks",
+      "abbreviation": "BS",
+      "conferenceId": "coastal",
+      "primaryColor": "#376A98",
+      "secondaryColor": "#BD956B",
+      "offenseRating": 77,
+      "defenseRating": 77,
+      "prestige": 70,
+      "state": "VT",
+      "pipelineStates": [
+        "VT",
+        "NY",
+        "NH"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1300000
+    },
+    {
+      "id": "ncba_036",
+      "name": "Morgantown",
+      "mascot": "Rafters",
+      "abbreviation": "MOR",
+      "conferenceId": "coastal",
+      "primaryColor": "#D7B16B",
+      "secondaryColor": "#213E60",
+      "offenseRating": 76,
+      "defenseRating": 76,
+      "prestige": 77,
+      "state": "WV",
+      "pipelineStates": [
+        "WV",
+        "PA",
+        "VA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2500000
+    },
+    {
+      "id": "ncba_037",
+      "name": "Beauregard",
+      "mascot": "Tarpon",
+      "abbreviation": "BEA",
+      "conferenceId": "southern",
+      "primaryColor": "#FF5700",
+      "secondaryColor": "#171717",
+      "offenseRating": 77,
+      "defenseRating": 78,
+      "prestige": 86,
+      "state": "AL",
+      "pipelineStates": [
+        "AL",
+        "GA",
+        "MS"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 3500000
+    },
+    {
+      "id": "ncba_038",
+      "name": "Little Rock A&M",
+      "mascot": "Owls",
+      "abbreviation": "LRAM",
+      "conferenceId": "southern",
+      "primaryColor": "#ED1026",
+      "secondaryColor": "#171717",
+      "offenseRating": 71,
+      "defenseRating": 71,
+      "prestige": 65,
+      "state": "AR",
+      "pipelineStates": [
+        "AR",
+        "OK",
+        "MO"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_039",
+      "name": "Canaveral Tech",
+      "mascot": "Rocketeers",
+      "abbreviation": "CVT",
+      "conferenceId": "southern",
+      "primaryColor": "#D90920",
+      "secondaryColor": "#FF791A",
+      "offenseRating": 77,
+      "defenseRating": 77,
+      "prestige": 72,
+      "state": "FL",
+      "pipelineStates": [
+        "FL",
+        "GA",
+        "AL"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2400000
+    },
+    {
+      "id": "ncba_040",
+      "name": "Atlanta",
+      "mascot": "Cherokee",
+      "abbreviation": "ATL",
+      "conferenceId": "southern",
+      "primaryColor": "#C90E18",
+      "secondaryColor": "#FFD52A",
+      "offenseRating": 80,
+      "defenseRating": 81,
+      "prestige": 94,
+      "state": "GA",
+      "pipelineStates": [
+        "GA",
+        "SC",
+        "AL"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 5500000
+    },
+    {
+      "id": "ncba_041",
+      "name": "Talmadge",
+      "mascot": "Mares",
+      "abbreviation": "TAL",
+      "conferenceId": "southern",
+      "primaryColor": "#006880",
+      "secondaryColor": "#EF501B",
+      "offenseRating": 84,
+      "defenseRating": 84,
+      "prestige": 98,
+      "state": "KY",
+      "pipelineStates": [
+        "KY",
+        "TN",
+        "IN"
+      ],
+      "logoUrl": null,
+      "nilTier": "S",
+      "nilBase": 6000000
+    },
+    {
+      "id": "ncba_042",
+      "name": "Baton Rouge",
+      "mascot": "Bees",
+      "abbreviation": "BR",
+      "conferenceId": "southern",
+      "primaryColor": "#FFDF00",
+      "secondaryColor": "#111111",
+      "offenseRating": 81,
+      "defenseRating": 81,
+      "prestige": 83,
+      "state": "LA",
+      "pipelineStates": [
+        "LA",
+        "MS",
+        "TX"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 5000000
+    },
+    {
+      "id": "ncba_043",
+      "name": "Jackson",
+      "mascot": "Rebels",
+      "abbreviation": "JAC",
+      "conferenceId": "southern",
+      "primaryColor": "#243DA8",
+      "secondaryColor": "#80BE5C",
+      "offenseRating": 70,
+      "defenseRating": 68,
+      "prestige": 51,
+      "state": "MS",
+      "pipelineStates": [
+        "MS",
+        "TN",
+        "AL"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_044",
+      "name": "Tulsa State",
+      "mascot": "Chiefs",
+      "abbreviation": "TUS",
+      "conferenceId": "southern",
+      "primaryColor": "#28532B",
+      "secondaryColor": "#FFFFFF",
+      "offenseRating": 80,
+      "defenseRating": 80,
+      "prestige": 78,
+      "state": "OK",
+      "pipelineStates": [
+        "OK",
+        "TX",
+        "AR"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2500000
+    },
+    {
+      "id": "ncba_045",
+      "name": "Waverly",
+      "mascot": "Wrens",
+      "abbreviation": "WAV",
+      "conferenceId": "southern",
+      "primaryColor": "#194C80",
+      "secondaryColor": "#649BD0",
+      "offenseRating": 83,
+      "defenseRating": 83,
+      "prestige": 80,
+      "state": "SC",
+      "pipelineStates": [
+        "SC",
+        "NC",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 1300000
+    },
+    {
+      "id": "ncba_046",
+      "name": "Raleigh",
+      "mascot": "Settlers",
+      "abbreviation": "RAL",
+      "conferenceId": "southern",
+      "primaryColor": "#99033F",
+      "secondaryColor": "#1646AE",
+      "offenseRating": 78,
+      "defenseRating": 78,
+      "prestige": 89,
+      "state": "NC",
+      "pipelineStates": [
+        "NC",
+        "SC",
+        "VA"
+      ],
+      "logoUrl": null,
+      "nilTier": "S",
+      "nilBase": 6500000
+    },
+    {
+      "id": "ncba_047",
+      "name": "Brackett",
+      "mascot": "Blues",
+      "abbreviation": "BRA",
+      "conferenceId": "southern",
+      "primaryColor": "#C5C7C9",
+      "secondaryColor": "#FFC32B",
+      "offenseRating": 74,
+      "defenseRating": 71,
+      "prestige": 60,
+      "state": "TN",
+      "pipelineStates": [
+        "TN",
+        "KY",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1500000
+    },
+    {
+      "id": "ncba_048",
+      "name": "Richmond Polytechnic",
+      "mascot": "Warbirds",
+      "abbreviation": "RP",
+      "conferenceId": "southern",
+      "primaryColor": "#777C7D",
+      "secondaryColor": "#688570",
+      "offenseRating": 72,
+      "defenseRating": 72,
+      "prestige": 68,
+      "state": "VA",
+      "pipelineStates": [
+        "VA",
+        "NC",
+        "MD"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 2000000
+    },
+    {
+      "id": "ncba_049",
+      "name": "Toronto North",
+      "mascot": "Peregrines",
+      "abbreviation": "TN",
+      "conferenceId": "canadian",
+      "primaryColor": "#172B4D",
+      "secondaryColor": "#C48045",
+      "offenseRating": 80,
+      "defenseRating": 81,
+      "prestige": 91,
+      "state": "NY",
+      "pipelineStates": [
+        "NY",
+        "MI",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 5500000
+    },
+    {
+      "id": "ncba_050",
+      "name": "Deslauriers",
+      "mascot": "Royals",
+      "abbreviation": "DES",
+      "conferenceId": "canadian",
+      "primaryColor": "#552583",
+      "secondaryColor": "#D4AF37",
+      "offenseRating": 77,
+      "defenseRating": 79,
+      "prestige": 86,
+      "state": "NY",
+      "pipelineStates": [
+        "NY",
+        "VT",
+        "NH"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 4000000
+    },
+    {
+      "id": "ncba_051",
+      "name": "McAllister",
+      "mascot": "Mustangs",
+      "abbreviation": "MCA",
+      "conferenceId": "canadian",
+      "primaryColor": "#781F32",
+      "secondaryColor": "#F0E2C5",
+      "offenseRating": 80,
+      "defenseRating": 82,
+      "prestige": 78,
+      "state": "MT",
+      "pipelineStates": [
+        "MT",
+        "ID",
+        "WA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2400000
+    },
+    {
+      "id": "ncba_052",
+      "name": "Alberta Central",
+      "mascot": "Muskoxen",
+      "abbreviation": "AC",
+      "conferenceId": "canadian",
+      "primaryColor": "#493326",
+      "secondaryColor": "#A5D8E6",
+      "offenseRating": 72,
+      "defenseRating": 73,
+      "prestige": 62,
+      "state": "MT",
+      "pipelineStates": [
+        "MT",
+        "ND",
+        "ID"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_053",
+      "name": "St. Marceau",
+      "mascot": "Senators",
+      "abbreviation": "SM",
+      "conferenceId": "canadian",
+      "primaryColor": "#A51C30",
+      "secondaryColor": "#C0C0C0",
+      "offenseRating": 74,
+      "defenseRating": 74,
+      "prestige": 73,
+      "state": "NY",
+      "pipelineStates": [
+        "NY",
+        "VT",
+        "NH"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2500000
+    },
+    {
+      "id": "ncba_054",
+      "name": "Manitoba Metropolitan",
+      "mascot": "Bison",
+      "abbreviation": "MM",
+      "conferenceId": "canadian",
+      "primaryColor": "#234D32",
+      "secondaryColor": "#D8B56B",
+      "offenseRating": 79,
+      "defenseRating": 77,
+      "prestige": 67,
+      "state": "MN",
+      "pipelineStates": [
+        "MN",
+        "ND",
+        "SD"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1500000
+    },
+    {
+      "id": "ncba_055",
+      "name": "Mississauga",
+      "mascot": "Ospreys",
+      "abbreviation": "MIS",
+      "conferenceId": "canadian",
+      "primaryColor": "#465D80",
+      "secondaryColor": "#F28C28",
+      "offenseRating": 73,
+      "defenseRating": 75,
+      "prestige": 54,
+      "state": "NY",
+      "pipelineStates": [
+        "NY",
+        "MI",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_056",
+      "name": "VPU",
+      "mascot": "Orcas",
+      "abbreviation": "VPU",
+      "conferenceId": "canadian",
+      "primaryColor": "#151515",
+      "secondaryColor": "#008C95",
+      "offenseRating": 75,
+      "defenseRating": 77,
+      "prestige": 82,
+      "state": "WA",
+      "pipelineStates": [
+        "WA",
+        "OR",
+        "ID"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2000000
+    },
+    {
+      "id": "ncba_057",
+      "name": "Brampton",
+      "mascot": "Bulldogs",
+      "abbreviation": "BPT",
+      "conferenceId": "canadian",
+      "primaryColor": "#254CB2",
+      "secondaryColor": "#FFFFFF",
+      "offenseRating": 67,
+      "defenseRating": 69,
+      "prestige": 43,
+      "state": "NY",
+      "pipelineStates": [
+        "NY",
+        "MI",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_058",
+      "name": "Hamilton",
+      "mascot": "Steelheads",
+      "abbreviation": "HAM",
+      "conferenceId": "canadian",
+      "primaryColor": "#687780",
+      "secondaryColor": "#009B72",
+      "offenseRating": 82,
+      "defenseRating": 82,
+      "prestige": 76,
+      "state": "NY",
+      "pipelineStates": [
+        "NY",
+        "PA",
+        "MI"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1250000
+    },
+    {
+      "id": "ncba_059",
+      "name": "Surrey",
+      "mascot": "Timberwolves",
+      "abbreviation": "SUR",
+      "conferenceId": "canadian",
+      "primaryColor": "#123C35",
+      "secondaryColor": "#C8CED1",
+      "offenseRating": 67,
+      "defenseRating": 66,
+      "prestige": 58,
+      "state": "WA",
+      "pipelineStates": [
+        "WA",
+        "OR",
+        "ID"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_060",
+      "name": "Bellemare",
+      "mascot": "Caribou",
+      "abbreviation": "BEL",
+      "conferenceId": "canadian",
+      "primaryColor": "#722F46",
+      "secondaryColor": "#9BC5E3",
+      "offenseRating": 77,
+      "defenseRating": 74,
+      "prestige": 70,
+      "state": "ME",
+      "pipelineStates": [
+        "ME",
+        "NH",
+        "VT"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 800000
+    },
+    {
+      "id": "ncba_061",
+      "name": "GBSU",
+      "mascot": "Sturgeon",
+      "abbreviation": "GBSU",
+      "conferenceId": "woodland",
+      "primaryColor": "#006D77",
+      "secondaryColor": "#BFC5CC",
+      "offenseRating": 75,
+      "defenseRating": 78,
+      "prestige": 77,
+      "state": "WI",
+      "pipelineStates": [
+        "WI",
+        "MN",
+        "IL"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2900000
+    },
+    {
+      "id": "ncba_062",
+      "name": "Blackwell",
+      "mascot": "Ironmen",
+      "abbreviation": "BLA",
+      "conferenceId": "woodland",
+      "primaryColor": "#30343B",
+      "secondaryColor": "#D45D24",
+      "offenseRating": 83,
+      "defenseRating": 85,
+      "prestige": 85,
+      "state": "IL",
+      "pipelineStates": [
+        "IL",
+        "IN",
+        "WI"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 1000000
+    },
+    {
+      "id": "ncba_063",
+      "name": "Evansville",
+      "mascot": "Bobcats",
+      "abbreviation": "EVA",
+      "conferenceId": "woodland",
+      "primaryColor": "#512D80",
+      "secondaryColor": "#FFFFFF",
+      "offenseRating": 63,
+      "defenseRating": 63,
+      "prestige": 48,
+      "state": "IN",
+      "pipelineStates": [
+        "IN",
+        "OH",
+        "IL"
+      ],
+      "logoUrl": null,
+      "nilTier": "E",
+      "nilBase": 50000
+    },
+    {
+      "id": "ncba_064",
+      "name": "Renshaw",
+      "mascot": "Riverhawks",
+      "abbreviation": "REN",
+      "conferenceId": "woodland",
+      "primaryColor": "#2054A6",
+      "secondaryColor": "#FFC72C",
+      "offenseRating": 79,
+      "defenseRating": 79,
+      "prestige": 68,
+      "state": "IA",
+      "pipelineStates": [
+        "IA",
+        "IL",
+        "MN"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1400000
+    },
+    {
+      "id": "ncba_065",
+      "name": "Kansas City A&M",
+      "mascot": "Stampede",
+      "abbreviation": "KCAM",
+      "conferenceId": "woodland",
+      "primaryColor": "#9E1B32",
+      "secondaryColor": "#171717",
+      "offenseRating": 79,
+      "defenseRating": 81,
+      "prestige": 80,
+      "state": "KS",
+      "pipelineStates": [
+        "KS",
+        "MO",
+        "OK"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 1500000
+    },
+    {
+      "id": "ncba_066",
+      "name": "Warren",
+      "mascot": "Pioneers",
+      "abbreviation": "WAR",
+      "conferenceId": "woodland",
+      "primaryColor": "#593B28",
+      "secondaryColor": "#EFE1C6",
+      "offenseRating": 65,
+      "defenseRating": 62,
+      "prestige": 37,
+      "state": "MI",
+      "pipelineStates": [
+        "MI",
+        "OH",
+        "IN"
+      ],
+      "logoUrl": null,
+      "nilTier": "F",
+      "nilBase": 0
+    },
+    {
+      "id": "ncba_067",
+      "name": "Hartsell",
+      "mascot": "Red Foxes",
+      "abbreviation": "HAR",
+      "conferenceId": "woodland",
+      "primaryColor": "#C44E20",
+      "secondaryColor": "#172A46",
+      "offenseRating": 69,
+      "defenseRating": 67,
+      "prestige": 62,
+      "state": "MN",
+      "pipelineStates": [
+        "MN",
+        "WI",
+        "IA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_068",
+      "name": "Springfield",
+      "mascot": "Copperheads",
+      "abbreviation": "SPR",
+      "conferenceId": "woodland",
+      "primaryColor": "#B87333",
+      "secondaryColor": "#234D32",
+      "offenseRating": 73,
+      "defenseRating": 73,
+      "prestige": 57,
+      "state": "MO",
+      "pipelineStates": [
+        "MO",
+        "IL",
+        "KS"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_069",
+      "name": "Eastern Nebraska",
+      "mascot": "Pronghorns",
+      "abbreviation": "EN",
+      "conferenceId": "woodland",
+      "primaryColor": "#D2B48C",
+      "secondaryColor": "#72243D",
+      "offenseRating": 64,
+      "defenseRating": 64,
+      "prestige": 51,
+      "state": "NE",
+      "pipelineStates": [
+        "NE",
+        "IA",
+        "KS"
+      ],
+      "logoUrl": null,
+      "nilTier": "E",
+      "nilBase": 50000
+    },
+    {
+      "id": "ncba_070",
+      "name": "Cincinnati Poly",
+      "mascot": "Bearcats",
+      "abbreviation": "CP",
+      "conferenceId": "woodland",
+      "primaryColor": "#008A55",
+      "secondaryColor": "#151515",
+      "offenseRating": 74,
+      "defenseRating": 76,
+      "prestige": 73,
+      "state": "OH",
+      "pipelineStates": [
+        "OH",
+        "IN",
+        "KY"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1400000
+    },
+    {
+      "id": "ncba_071",
+      "name": "Aberdeen",
+      "mascot": "Sharptails",
+      "abbreviation": "ABE",
+      "conferenceId": "woodland",
+      "primaryColor": "#777D36",
+      "secondaryColor": "#EBC34E",
+      "offenseRating": 69,
+      "defenseRating": 69,
+      "prestige": 44,
+      "state": "SD",
+      "pipelineStates": [
+        "SD",
+        "ND",
+        "NE"
+      ],
+      "logoUrl": null,
+      "nilTier": "F",
+      "nilBase": 0
+    },
+    {
+      "id": "ncba_072",
+      "name": "Grand Forks",
+      "mascot": "Frostbite",
+      "abbreviation": "GF",
+      "conferenceId": "woodland",
+      "primaryColor": "#A8D8F0",
+      "secondaryColor": "#39265D",
+      "offenseRating": 75,
+      "defenseRating": 73,
+      "prestige": 59,
+      "state": "ND",
+      "pipelineStates": [
+        "ND",
+        "MN",
+        "SD"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_073",
+      "name": "Redford",
+      "mascot": "Gila Monsters",
+      "abbreviation": "RED",
+      "conferenceId": "frontier",
+      "primaryColor": "#E66B25",
+      "secondaryColor": "#181818",
+      "offenseRating": 80,
+      "defenseRating": 80,
+      "prestige": 81,
+      "state": "AZ",
+      "pipelineStates": [
+        "AZ",
+        "NM",
+        "CA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2500000
+    },
+    {
+      "id": "ncba_074",
+      "name": "San Jose A&M",
+      "mascot": "Condors",
+      "abbreviation": "SJAM",
+      "conferenceId": "frontier",
+      "primaryColor": "#492B70",
+      "secondaryColor": "#C4C8CC",
+      "offenseRating": 79,
+      "defenseRating": 79,
+      "prestige": 72,
+      "state": "CA",
+      "pipelineStates": [
+        "CA",
+        "NV",
+        "OR"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1500000
+    },
+    {
+      "id": "ncba_075",
+      "name": "Aurora",
+      "mascot": "Cougars",
+      "abbreviation": "AUR",
+      "conferenceId": "frontier",
+      "primaryColor": "#2155B5",
+      "secondaryColor": "#FFFFFF",
+      "offenseRating": 71,
+      "defenseRating": 70,
+      "prestige": 58,
+      "state": "CO",
+      "pipelineStates": [
+        "CO",
+        "WY",
+        "NM"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_076",
+      "name": "Nampa",
+      "mascot": "Bighorns",
+      "abbreviation": "NAM",
+      "conferenceId": "frontier",
+      "primaryColor": "#513829",
+      "secondaryColor": "#D6BB91",
+      "offenseRating": 62,
+      "defenseRating": 65,
+      "prestige": 46,
+      "state": "ID",
+      "pipelineStates": [
+        "ID",
+        "WA",
+        "OR"
+      ],
+      "logoUrl": null,
+      "nilTier": "E",
+      "nilBase": 50000
+    },
+    {
+      "id": "ncba_077",
+      "name": "Kessler",
+      "mascot": "Trappers",
+      "abbreviation": "KES",
+      "conferenceId": "frontier",
+      "primaryColor": "#254B35",
+      "secondaryColor": "#C99536",
+      "offenseRating": 74,
+      "defenseRating": 73,
+      "prestige": 64,
+      "state": "MT",
+      "pipelineStates": [
+        "MT",
+        "ID",
+        "WY"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1500000
+    },
+    {
+      "id": "ncba_078",
+      "name": "North Las Vegas",
+      "mascot": "Scorpions",
+      "abbreviation": "NLV",
+      "conferenceId": "frontier",
+      "primaryColor": "#151515",
+      "secondaryColor": "#E8F500",
+      "offenseRating": 73,
+      "defenseRating": 73,
+      "prestige": 55,
+      "state": "NV",
+      "pipelineStates": [
+        "NV",
+        "CA",
+        "UT"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_079",
+      "name": "Salem",
+      "mascot": "Axemen",
+      "abbreviation": "SLM",
+      "conferenceId": "frontier",
+      "primaryColor": "#801C35",
+      "secondaryColor": "#919BA3",
+      "offenseRating": 68,
+      "defenseRating": 68,
+      "prestige": 39,
+      "state": "OR",
+      "pipelineStates": [
+        "OR",
+        "WA",
+        "CA"
+      ],
+      "logoUrl": null,
+      "nilTier": "E",
+      "nilBase": 50000
+    },
+    {
+      "id": "ncba_080",
+      "name": "North Dallas Tech",
+      "mascot": "Roughnecks",
+      "abbreviation": "NDT",
+      "conferenceId": "frontier",
+      "primaryColor": "#123F52",
+      "secondaryColor": "#B66D38",
+      "offenseRating": 84,
+      "defenseRating": 85,
+      "prestige": 88,
+      "state": "TX",
+      "pipelineStates": [
+        "TX",
+        "OK",
+        "LA"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 3900000
+    },
+    {
+      "id": "ncba_081",
+      "name": "Jordan Valley State",
+      "mascot": "Jackrabbits",
+      "abbreviation": "JVS",
+      "conferenceId": "frontier",
+      "primaryColor": "#179D9D",
+      "secondaryColor": "#F2E3BD",
+      "offenseRating": 70,
+      "defenseRating": 70,
+      "prestige": 61,
+      "state": "UT",
+      "pipelineStates": [
+        "UT",
+        "ID",
+        "CO"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 800000
+    },
+    {
+      "id": "ncba_082",
+      "name": "St. Orlan",
+      "mascot": "Knights",
+      "abbreviation": "SO",
+      "conferenceId": "frontier",
+      "primaryColor": "#A51C30",
+      "secondaryColor": "#C9A34E",
+      "offenseRating": 85,
+      "defenseRating": 85,
+      "prestige": 90,
+      "state": "WA",
+      "pipelineStates": [
+        "WA",
+        "OR",
+        "ID"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 4500000
+    },
+    {
+      "id": "ncba_083",
+      "name": "Gillette",
+      "mascot": "Outlaws",
+      "abbreviation": "GIL",
+      "conferenceId": "frontier",
+      "primaryColor": "#343434",
+      "secondaryColor": "#B94B48",
+      "offenseRating": 63,
+      "defenseRating": 62,
+      "prestige": 42,
+      "state": "WY",
+      "pipelineStates": [
+        "WY",
+        "CO",
+        "MT"
+      ],
+      "logoUrl": null,
+      "nilTier": "F",
+      "nilBase": 0
+    },
+    {
+      "id": "ncba_084",
+      "name": "Rio Grande Tech",
+      "mascot": "Roadrunners",
+      "abbreviation": "RGT",
+      "conferenceId": "frontier",
+      "primaryColor": "#1746A2",
+      "secondaryColor": "#FF7954",
+      "offenseRating": 75,
+      "defenseRating": 75,
+      "prestige": 68,
+      "state": "NM",
+      "pipelineStates": [
+        "NM",
+        "AZ",
+        "TX"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_085",
+      "name": "Carrington",
+      "mascot": "Corsairs",
+      "abbreviation": "CAR",
+      "conferenceId": "atlantic",
+      "primaryColor": "#14243D",
+      "secondaryColor": "#B51F36",
+      "offenseRating": 79,
+      "defenseRating": 82,
+      "prestige": 93,
+      "state": "CT",
+      "pipelineStates": [
+        "CT",
+        "NY",
+        "MA"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 3000000
+    },
+    {
+      "id": "ncba_086",
+      "name": "Wilmington A&M",
+      "mascot": "Blue Crabs",
+      "abbreviation": "WLAM",
+      "conferenceId": "atlantic",
+      "primaryColor": "#1874B5",
+      "secondaryColor": "#F47721",
+      "offenseRating": 68,
+      "defenseRating": 71,
+      "prestige": 60,
+      "state": "DE",
+      "pipelineStates": [
+        "DE",
+        "MD",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_087",
+      "name": "Northcott",
+      "mascot": "Lumberjacks",
+      "abbreviation": "NOR",
+      "conferenceId": "atlantic",
+      "primaryColor": "#205438",
+      "secondaryColor": "#79283D",
+      "offenseRating": 74,
+      "defenseRating": 72,
+      "prestige": 69,
+      "state": "ME",
+      "pipelineStates": [
+        "ME",
+        "NH",
+        "MA"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1200000
+    },
+    {
+      "id": "ncba_088",
+      "name": "Gaithersburg",
+      "mascot": "Hellbenders",
+      "abbreviation": "GAI",
+      "conferenceId": "atlantic",
+      "primaryColor": "#492D50",
+      "secondaryColor": "#9DA65D",
+      "offenseRating": 67,
+      "defenseRating": 66,
+      "prestige": 47,
+      "state": "MD",
+      "pipelineStates": [
+        "MD",
+        "VA",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "E",
+      "nilBase": 50000
+    },
+    {
+      "id": "ncba_089",
+      "name": "PVSU",
+      "mascot": "Musketeers",
+      "abbreviation": "PVSU",
+      "conferenceId": "atlantic",
+      "primaryColor": "#25469B",
+      "secondaryColor": "#D4AF37",
+      "offenseRating": 78,
+      "defenseRating": 77,
+      "prestige": 78,
+      "state": "MA",
+      "pipelineStates": [
+        "MA",
+        "CT",
+        "NH"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1300000
+    },
+    {
+      "id": "ncba_090",
+      "name": "Nashua",
+      "mascot": "Panthers",
+      "abbreviation": "NAS",
+      "conferenceId": "atlantic",
+      "primaryColor": "#161616",
+      "secondaryColor": "#7139AD",
+      "offenseRating": 68,
+      "defenseRating": 65,
+      "prestige": 55,
+      "state": "NH",
+      "pipelineStates": [
+        "NH",
+        "MA",
+        "ME"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_091",
+      "name": "Paterson",
+      "mascot": "Millwrights",
+      "abbreviation": "PAT",
+      "conferenceId": "atlantic",
+      "primaryColor": "#626C78",
+      "secondaryColor": "#C47B45",
+      "offenseRating": 62,
+      "defenseRating": 61,
+      "prestige": 38,
+      "state": "NJ",
+      "pipelineStates": [
+        "NJ",
+        "NY",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "F",
+      "nilBase": 0
+    },
+    {
+      "id": "ncba_092",
+      "name": "Hudson Metropolitan",
+      "mascot": "Highlanders",
+      "abbreviation": "HM",
+      "conferenceId": "atlantic",
+      "primaryColor": "#123D30",
+      "secondaryColor": "#F3E7CE",
+      "offenseRating": 77,
+      "defenseRating": 80,
+      "prestige": 83,
+      "state": "NY",
+      "pipelineStates": [
+        "NY",
+        "NJ",
+        "PA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 1300000
+    },
+    {
+      "id": "ncba_093",
+      "name": "Allentown",
+      "mascot": "Forge",
+      "abbreviation": "ALL",
+      "conferenceId": "atlantic",
+      "primaryColor": "#303030",
+      "secondaryColor": "#F04C23",
+      "offenseRating": 71,
+      "defenseRating": 73,
+      "prestige": 65,
+      "state": "PA",
+      "pipelineStates": [
+        "PA",
+        "NJ",
+        "NY"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_094",
+      "name": "Cranston Tech",
+      "mascot": "Swordfish",
+      "abbreviation": "CRT",
+      "conferenceId": "atlantic",
+      "primaryColor": "#0078A0",
+      "secondaryColor": "#C8D0D8",
+      "offenseRating": 67,
+      "defenseRating": 67,
+      "prestige": 52,
+      "state": "RI",
+      "pipelineStates": [
+        "RI",
+        "MA",
+        "CT"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_095",
+      "name": "Rutland",
+      "mascot": "Snowshoe Hares",
+      "abbreviation": "RUT",
+      "conferenceId": "atlantic",
+      "primaryColor": "#9DC9E2",
+      "secondaryColor": "#FFFFFF",
+      "offenseRating": 69,
+      "defenseRating": 68,
+      "prestige": 41,
+      "state": "VT",
+      "pipelineStates": [
+        "VT",
+        "NY",
+        "NH"
+      ],
+      "logoUrl": null,
+      "nilTier": "E",
+      "nilBase": 50000
+    },
+    {
+      "id": "ncba_096",
+      "name": "Harrowell",
+      "mascot": "Minutemen",
+      "abbreviation": "HRW",
+      "conferenceId": "atlantic",
+      "primaryColor": "#802438",
+      "secondaryColor": "#C8AA68",
+      "offenseRating": 80,
+      "defenseRating": 80,
+      "prestige": 74,
+      "state": "WV",
+      "pipelineStates": [
+        "WV",
+        "PA",
+        "VA"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1250000
+    },
+    {
+      "id": "ncba_097",
+      "name": "Montgomery",
+      "mascot": "Greyhounds",
+      "abbreviation": "MON",
+      "conferenceId": "sunny",
+      "primaryColor": "#41464D",
+      "secondaryColor": "#79BCE8",
+      "offenseRating": 74,
+      "defenseRating": 74,
+      "prestige": 57,
+      "state": "AL",
+      "pipelineStates": [
+        "AL",
+        "GA",
+        "MS"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_098",
+      "name": "Fort Smith",
+      "mascot": "Marshals",
+      "abbreviation": "FS",
+      "conferenceId": "sunny",
+      "primaryColor": "#503526",
+      "secondaryColor": "#C6A15B",
+      "offenseRating": 61,
+      "defenseRating": 61,
+      "prestige": 42,
+      "state": "AR",
+      "pipelineStates": [
+        "AR",
+        "OK",
+        "MO"
+      ],
+      "logoUrl": null,
+      "nilTier": "F",
+      "nilBase": 0
+    },
+    {
+      "id": "ncba_099",
+      "name": "Tampa A&M",
+      "mascot": "Hammerheads",
+      "abbreviation": "TAM",
+      "conferenceId": "sunny",
+      "primaryColor": "#007F86",
+      "secondaryColor": "#FF7548",
+      "offenseRating": 85,
+      "defenseRating": 84,
+      "prestige": 87,
+      "state": "FL",
+      "pipelineStates": [
+        "FL",
+        "GA",
+        "AL"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 5500000
+    },
+    {
+      "id": "ncba_100",
+      "name": "Hensleigh",
+      "mascot": "Yellowjackets",
+      "abbreviation": "HEN",
+      "conferenceId": "sunny",
+      "primaryColor": "#FFCC00",
+      "secondaryColor": "#171717",
+      "offenseRating": 77,
+      "defenseRating": 77,
+      "prestige": 75,
+      "state": "GA",
+      "pipelineStates": [
+        "GA",
+        "SC",
+        "AL"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1500000
+    },
+    {
+      "id": "ncba_101",
+      "name": "Gresham",
+      "mascot": "Cave Bears",
+      "abbreviation": "GRE",
+      "conferenceId": "sunny",
+      "primaryColor": "#593C2B",
+      "secondaryColor": "#C66A29",
+      "offenseRating": 76,
+      "defenseRating": 76,
+      "prestige": 64,
+      "state": "KY",
+      "pipelineStates": [
+        "KY",
+        "TN",
+        "IN"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 2000000
+    },
+    {
+      "id": "ncba_102",
+      "name": "Shreveport",
+      "mascot": "Crawdads",
+      "abbreviation": "SHR",
+      "conferenceId": "sunny",
+      "primaryColor": "#C92A32",
+      "secondaryColor": "#F4E5CC",
+      "offenseRating": 66,
+      "defenseRating": 68,
+      "prestige": 50,
+      "state": "LA",
+      "pipelineStates": [
+        "LA",
+        "MS",
+        "TX"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_103",
+      "name": "Southaven",
+      "mascot": "Wildcats",
+      "abbreviation": "SOU",
+      "conferenceId": "sunny",
+      "primaryColor": "#6034A0",
+      "secondaryColor": "#C0C5CE",
+      "offenseRating": 65,
+      "defenseRating": 67,
+      "prestige": 36,
+      "state": "MS",
+      "pipelineStates": [
+        "MS",
+        "TN",
+        "AL"
+      ],
+      "logoUrl": null,
+      "nilTier": "F",
+      "nilBase": 0
+    },
+    {
+      "id": "ncba_104",
+      "name": "Central Oklahoma Tech",
+      "mascot": "Thunderbirds",
+      "abbreviation": "COT",
+      "conferenceId": "sunny",
+      "primaryColor": "#159A9C",
+      "secondaryColor": "#A52236",
+      "offenseRating": 79,
+      "defenseRating": 79,
+      "prestige": 79,
+      "state": "OK",
+      "pipelineStates": [
+        "OK",
+        "TX",
+        "AR"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 3000000
+    },
+    {
+      "id": "ncba_105",
+      "name": "North Charleston",
+      "mascot": "Pelicans",
+      "abbreviation": "NC",
+      "conferenceId": "sunny",
+      "primaryColor": "#327DA8",
+      "secondaryColor": "#DCC49A",
+      "offenseRating": 68,
+      "defenseRating": 65,
+      "prestige": 46,
+      "state": "SC",
+      "pipelineStates": [
+        "SC",
+        "NC",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_106",
+      "name": "Calloway",
+      "mascot": "Redtails",
+      "abbreviation": "CAL",
+      "conferenceId": "sunny",
+      "primaryColor": "#78243C",
+      "secondaryColor": "#B87333",
+      "offenseRating": 83,
+      "defenseRating": 83,
+      "prestige": 84,
+      "state": "NC",
+      "pipelineStates": [
+        "NC",
+        "SC",
+        "VA"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 4500000
+    },
+    {
+      "id": "ncba_107",
+      "name": "Knoxville State",
+      "mascot": "Black Bears",
+      "abbreviation": "KS",
+      "conferenceId": "sunny",
+      "primaryColor": "#191919",
+      "secondaryColor": "#367044",
+      "offenseRating": 70,
+      "defenseRating": 73,
+      "prestige": 68,
+      "state": "TN",
+      "pipelineStates": [
+        "TN",
+        "KY",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_108",
+      "name": "VCMU",
+      "mascot": "Dreadnoughts",
+      "abbreviation": "VCMU",
+      "conferenceId": "sunny",
+      "primaryColor": "#737F8C",
+      "secondaryColor": "#14263D",
+      "offenseRating": 72,
+      "defenseRating": 74,
+      "prestige": 60,
+      "state": "VA",
+      "pipelineStates": [
+        "VA",
+        "NC",
+        "MD"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_109",
+      "name": "Mexico City",
+      "mascot": "Aztecs",
+      "abbreviation": "MC",
+      "conferenceId": "south_american",
+      "primaryColor": "#007A53",
+      "secondaryColor": "#D4A94E",
+      "offenseRating": 84,
+      "defenseRating": 84,
+      "prestige": 90,
+      "state": "TX",
+      "pipelineStates": [
+        "TX",
+        "NM",
+        "AZ"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 5500000
+    },
+    {
+      "id": "ncba_110",
+      "name": "Alvarenga",
+      "mascot": "Barracudas",
+      "abbreviation": "ALV",
+      "conferenceId": "south_american",
+      "primaryColor": "#00A9B7",
+      "secondaryColor": "#132D46",
+      "offenseRating": 76,
+      "defenseRating": 79,
+      "prestige": 74,
+      "state": "FL",
+      "pipelineStates": [
+        "FL",
+        "TX",
+        "LA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 1900000
+    },
+    {
+      "id": "ncba_111",
+      "name": "Havana",
+      "mascot": "Marlins",
+      "abbreviation": "HVN",
+      "conferenceId": "south_american",
+      "primaryColor": "#1754B4",
+      "secondaryColor": "#F45B69",
+      "offenseRating": 79,
+      "defenseRating": 76,
+      "prestige": 83,
+      "state": "FL",
+      "pipelineStates": [
+        "FL",
+        "GA",
+        "SC"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 4400000
+    },
+    {
+      "id": "ncba_112",
+      "name": "San Juan Maritime",
+      "mascot": "Privateers",
+      "abbreviation": "SJM",
+      "conferenceId": "south_american",
+      "primaryColor": "#171717",
+      "secondaryColor": "#801F38",
+      "offenseRating": 80,
+      "defenseRating": 80,
+      "prestige": 77,
+      "state": "PR",
+      "pipelineStates": [
+        "PR",
+        "FL",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 1900000
+    },
+    {
+      "id": "ncba_113",
+      "name": "Puebla Tech",
+      "mascot": "Volcanoes",
+      "abbreviation": "PT",
+      "conferenceId": "south_american",
+      "primaryColor": "#D52B29",
+      "secondaryColor": "#383838",
+      "offenseRating": 72,
+      "defenseRating": 73,
+      "prestige": 66,
+      "state": "TX",
+      "pipelineStates": [
+        "TX",
+        "NM",
+        "AZ"
+      ],
+      "logoUrl": null,
+      "nilTier": "C",
+      "nilBase": 1400000
+    },
+    {
+      "id": "ncba_114",
+      "name": "Monteverde",
+      "mascot": "Jaguars",
+      "abbreviation": "MTV",
+      "conferenceId": "south_american",
+      "primaryColor": "#E6A326",
+      "secondaryColor": "#184C34",
+      "offenseRating": 82,
+      "defenseRating": 82,
+      "prestige": 88,
+      "state": "AZ",
+      "pipelineStates": [
+        "AZ",
+        "NM",
+        "TX"
+      ],
+      "logoUrl": null,
+      "nilTier": "A",
+      "nilBase": 3500000
+    },
+    {
+      "id": "ncba_115",
+      "name": "Kingston Commonwealth",
+      "mascot": "Mongoose",
+      "abbreviation": "KC",
+      "conferenceId": "south_american",
+      "primaryColor": "#687B38",
+      "secondaryColor": "#F2E4C5",
+      "offenseRating": 68,
+      "defenseRating": 67,
+      "prestige": 56,
+      "state": "FL",
+      "pipelineStates": [
+        "FL",
+        "PR",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_116",
+      "name": "Villaseñor",
+      "mascot": "Matadors",
+      "abbreviation": "VIL",
+      "conferenceId": "south_american",
+      "primaryColor": "#B31932",
+      "secondaryColor": "#D4AF37",
+      "offenseRating": 84,
+      "defenseRating": 83,
+      "prestige": 81,
+      "state": "PR",
+      "pipelineStates": [
+        "PR",
+        "FL",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "B",
+      "nilBase": 2000000
+    },
+    {
+      "id": "ncba_117",
+      "name": "Trinidad Atlantic",
+      "mascot": "Scarlet Ibises",
+      "abbreviation": "TA",
+      "conferenceId": "south_american",
+      "primaryColor": "#F02D40",
+      "secondaryColor": "#FFFFFF",
+      "offenseRating": 77,
+      "defenseRating": 77,
+      "prestige": 63,
+      "state": "PR",
+      "pipelineStates": [
+        "PR",
+        "FL",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_118",
+      "name": "Delmas",
+      "mascot": "Vipers",
+      "abbreviation": "DEL",
+      "conferenceId": "south_american",
+      "primaryColor": "#783AC7",
+      "secondaryColor": "#B2E53B",
+      "offenseRating": 60,
+      "defenseRating": 63,
+      "prestige": 40,
+      "state": "PR",
+      "pipelineStates": [
+        "PR",
+        "FL",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "F",
+      "nilBase": 0
+    },
+    {
+      "id": "ncba_119",
+      "name": "Port au Prince",
+      "mascot": "Revolutionaries",
+      "abbreviation": "PAP",
+      "conferenceId": "south_american",
+      "primaryColor": "#162C56",
+      "secondaryColor": "#BE7945",
+      "offenseRating": 68,
+      "defenseRating": 70,
+      "prestige": 48,
+      "state": "PR",
+      "pipelineStates": [
+        "PR",
+        "FL",
+        "GA"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    },
+    {
+      "id": "ncba_120",
+      "name": "Leon",
+      "mascot": "Lions",
+      "abbreviation": "LEO",
+      "conferenceId": "south_american",
+      "primaryColor": "#C65A1E",
+      "secondaryColor": "#4D3023",
+      "offenseRating": 79,
+      "defenseRating": 79,
+      "prestige": 70,
+      "state": "TX",
+      "pipelineStates": [
+        "TX",
+        "NM",
+        "AZ"
+      ],
+      "logoUrl": null,
+      "nilTier": "D",
+      "nilBase": 150000
+    }
+  ]
+}
